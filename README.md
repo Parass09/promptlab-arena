@@ -1,7 +1,58 @@
 # PROMPTLAB ARENA
 
+![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-18_+_Vite-19F0FF?style=flat-square&logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-20_+_Express-C6FF3D?style=flat-square&logo=node.js&logoColor=black)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![BullMQ](https://img.shields.io/badge/Redis-BullMQ_+_Socket.io-FF2E88?style=flat-square&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose_Ready-2496ED?style=flat-square&logo=docker&logoColor=white)
+
 > **Jest + Git + a Battle Arena, for LLM Prompts.**
 > A production-grade regression-testing, multi-model evaluation, cost/latency benchmarking, and CI/CD quality-gate platform for LLM prompts.
+
+---
+
+## Why PROMPTLAB ARENA?
+
+When teams tweak a production LLM prompt, they usually rely on "vibe checks" — testing 2–3 examples by hand with no idea whether accuracy improved, JSON formatting broke on edge cases, latency spiked, or token cost doubled.
+
+**PROMPTLAB ARENA** brings real software-engineering rigor to prompt engineering:
+- **Version-control prompts** like Git (`v1, v2, v3...`) with immutable snapshots, `{{variable}}` interpolation validation, and side-by-side diffs.
+- **Benchmark across multiple LLMs in parallel** (`GPT-4o`, `Claude 3.5 Sonnet`, `Gemini 2.5 Pro`, plus a realistic zero-key Mock engine) and stream live outputs via Socket.io.
+- **Automatically score every output** with pluggable Rule-Based Evaluators, Cosine Embedding Similarity, and Anti-Bias LLM-as-Judge weighted rubrics.
+- **Catch regressions before production** with automated CI/CD Quality Gates (`promptlab run` CLI exits non-zero on failure).
+
+---
+
+## Core Features
+
+- **Immutable Prompt Version Control & Git-Graph Timeline:** Commit immutable prompt versions with system prompt, `{{variable}}` auto-extraction, model parameters, split/unified diff viewer, and clickable git-graph score timeline.
+- **Test Datasets + CSV/JSON Import + AI Case Generator:** Manage structured test suites with inline row editing, bulk CSV/JSON upload, and one-click AI adversarial / boundary edge-case generation.
+- **Multi-Model Arena & Real-Time Streaming:** Pit OpenAI, Anthropic, Google Gemini, and Mock adapters head-to-head with per-provider concurrency limits, exponential backoff retries, BullMQ/local async workers, repeat-N (`Avg ± σ`) variance tracking, and live Socket.io updates.
+- **9 Pluggable Evaluators:**
+  - *7 Rule-Based:* `exact_match`, `contains`, `not_contains`, `regex`, `valid_json`, `json_schema`, `max_length`.
+  - *Embedding Similarity:* Cosine vector similarity vs golden `expectedOutput`.
+  - *LLM-as-Judge:* Weighted custom rubric editor, **Reasoning-Before-Score**, multi-sample averaging (`1×–3×`), and **Pairwise A↔B Order Swap** anti-bias verification.
+- **Signature Mission Control Visualizations:**
+  - **Command Center:** Animated KPIs, live quality pulse-line, and natural-language `⌘K` Command Palette launcher (`run v3 on support-dataset with gpt + claude`).
+  - **The Arena:** Live fighter cards, latency race-tracks, cost meters, and Match Winner / Best Value leaderboard.
+  - **Test-Case Heatmap:** Zoomable color-coded matrix (270+ cells pre-seeded), hover inspector, and slide-in Output Diff Drawer.
+  - **Regression Radar & Cost×Quality Galaxy:** Animated multi-axis spider chart, PASS/FAIL Quality Gate, Pareto Efficient Frontier scatter plot, and P50/P95/P99 latency percentiles.
+- **Human-in-the-Loop Calibration:** Thumbs up/down (`👍/👎`) on any model output synced directly to the live **Human ↔ Judge Agreement %** gauge.
+- **CI/CD Gate & Node CLI:** Project-scoped SHA-256 hashed API keys, `POST /api/v1/ci/run`, and `promptlab run` CLI built for GitHub Actions PR blocking.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Frontend (`apps/web`)** | React 18, TypeScript (strict), Vite, Tailwind CSS, Framer Motion, Zustand, TanStack Query, `cmdk`, Socket.io-client, custom SVG/Canvas visualizations |
+| **Backend (`apps/api`)** | Node.js 20, Express, TypeScript (strict), Mongoose, Zod, JWT (`httpOnly` cookies), `bcryptjs`, Helmet, Rate Limit, Pino, Socket.io |
+| **Queue & Workers (`apps/worker`)** | BullMQ + Redis (with automatic in-process async worker pool fallback for zero-Docker local dev) |
+| **Database** | MongoDB (with automatic `mongodb-memory-server` fallback in local dev) |
+| **Shared & CLI (`packages/*`)** | `@promptlab/shared` (DTOs, Zod schemas, interpolation engine, pricing table), `@promptlab/cli` (`promptlab run`) |
+| **Testing & Infra** | Node native `node:test` (Unit + Integration suite), Docker + `docker-compose.yml`, GitHub Actions CI |
 
 ---
 
