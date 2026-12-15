@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #07070b;
+  --bg-obsidian: #0c0d15;
+  --panel-bg: rgba(13, 15, 25, 0.82);
+  --panel-border: rgba(255, 255, 255, 0.09);
+  --accent-lime: #c6ff3d;
+  --accent-magenta: #ff2e88;
+  --accent-cyan: #19f0ff;
+  --accent-amber: #ffb020;
+  --text-primary: #f4f7ff;
+  --text-muted: #8b94ad;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', 'Bahnschrift', system-ui, sans-serif;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(25, 240, 255, 0.25) transparent;
+  }
+}
+
+.cyber-ambient-bg {
+  background:
+    radial-gradient(900px 520px at 14% -8%, rgba(25, 240, 255, 0.11), transparent 65%),
+    radial-gradient(820px 500px at 88% 108%, rgba(255, 46, 136, 0.1), transparent 65%),
+    radial-gradient(640px 420px at 54% 45%, rgba(198, 255, 61, 0.045), transparent 65%),
+    var(--bg-void);
+}
+
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.04;
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.glass-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  position: relative;
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 34%);
+  pointer-events: none;
+}
+
+@keyframes ticker-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-marquee 32s linear infinite;
+}
+
+@keyframes glitch-flicker {
+  0%, 92%, 100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  94% {
+    opacity: 0.72;
+    transform: translateX(-2px);
+  }
+  96% {
+    opacity: 0.9;
+    transform: translateX(2px);
+  }
+  98% {
+    opacity: 0.65;
+    transform: translateX(-1px);
+  }
+}
+
+.animate-glitch {
+  animation: glitch-flicker 4.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker,
+  .animate-glitch {
+    animation: none !important;
+  }
+}

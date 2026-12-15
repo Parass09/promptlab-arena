@@ -1,0 +1,18 @@
+{
+  "name": "@promptlab/cli",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "promptlab": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@promptlab/shared": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2"
+  }
+}

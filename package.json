@@ -1,0 +1,31 @@
+{
+  "name": "promptlab-arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PROMPTLAB ARENA — Regression-testing and multi-model evaluation platform for LLM prompts",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,worker,web -c cyan,magenta,green \"npm run dev -w @promptlab/api\" \"npm run dev -w @promptlab/worker\" \"npm run dev -w @promptlab/web\"",
+    "dev:api": "npm run dev -w @promptlab/api",
+    "dev:worker": "npm run dev -w @promptlab/worker",
+    "dev:web": "npm run dev -w @promptlab/web",
+    "build": "npm run build -w @promptlab/shared && npm run build -w @promptlab/api && npm run build -w @promptlab/worker && npm run build -w @promptlab/cli && npm run build -w @promptlab/web",
+    "seed": "npm run seed -w @promptlab/api",
+    "test": "npm run test -w @promptlab/api",
+    "typecheck": "npm run typecheck -w @promptlab/shared && npm run typecheck -w @promptlab/api && npm run typecheck -w @promptlab/worker && npm run typecheck -w @promptlab/cli && npm run typecheck -w @promptlab/web",
+    "lint": "eslint \"apps/*/src/**/*.{ts,tsx}\" \"packages/*/src/**/*.ts\"",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,css,json}\" \"packages/**/*.{ts,json}\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "eslint": "^9.15.0",
+    "prettier": "^3.4.1",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
